@@ -1,0 +1,41 @@
+/node_modules
+/oh_modules
+/local.properties
+/.idea
+**/build
+/.hvigor
+.cxx
+/.clangd
+/.clang-format
+/.clang-tidy
+**/.test
+/.appanalyzer
+oh-package-lock.json5
+BuildProfile.ets
+
+# ===== 一多技能集：本机缓存（源仓库 clone，禁止入库） =====
+.cache/
+
+# ===== 技能本体必须入库（实体目录，团队 clone 即用） =====
+# 只忽略 CodeBuddy 的本机状态与缓存，不忽略 .codebuddy/skills/
+.codebuddy/cache/
+.codebuddy/logs/
+.codebuddy/*.local.json
+
+# ===== IDE / 系统 =====
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== 日志与临时 =====
+*.log
+npm-debug.log*
+*.tmp
+~$*
+.selftest/
+
+# AGC 配置文件含敏感凭据，仅本机保留
+AppScope/resources/rawfile/agconnect-services.json

@@ -1,0 +1,23 @@
+# 统一换行符：Windows 成员默认 core.autocrlf=true，会让技能 md 文件在 git diff 里出现整篇噪音
+*.md    text eol=lf
+*.js    text eol=lf
+*.json  text eol=lf
+*.json5 text eol=lf
+*.ts    text eol=lf
+*.ets   text eol=lf
+*.css   text eol=lf
+*.html  text eol=lf
+*.txt   text eol=lf
+
+# 二进制不转换
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.gif   binary
+*.ico   binary
+*.pdf   binary
+*.hap   binary
+*.hsp   binary
+*.tgz   binary
+*.zip   binary

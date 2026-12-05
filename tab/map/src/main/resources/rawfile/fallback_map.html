@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>民宿周边地图</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    html, body, #map { width: 100%; height: 100%; margin: 0; padding: 0; }
+    body { background: #f2efe9; }
+    .leaflet-tooltip { font-size: 13px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    window.__center = [30.56, 119.89];
+    window.__shops = [];
+    var map = L.map('map').setView(window.__center, 13);
+    L.tileLayer('https://a.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors, HOT'
+    }).addTo(map);
+
+    window.setCenter = function (lat, lng) {
+      window.__center = [lat, lng];
+      map.setView(window.__center, 13);
+    };
+
+    window.setShops = function (json) {
+      var shops = typeof json === 'string' ? JSON.parse(json) : (json || []);
+      window.__shops = shops;
+      L.circleMarker(window.__center, {
+        radius: 9, color: '#ffffff', weight: 2, fillColor: '#ff9500', fillOpacity: 0.95
+      }).bindTooltip('民宿', { permanent: true, direction: 'top' }).addTo(map);
+      shops.forEach(function (shop) {
+        L.circleMarker([shop.location.latitude, shop.location.longitude], {
+          radius: 11, color: '#ffffff', weight: 2, fillColor: '#007dff', fillOpacity: 0.95
+        }).bindTooltip(shop.name, { permanent: true, direction: 'top' })
+          .bindPopup(shop.name + '<br/>' + shop.address).addTo(map);
+      });
+    };
+
+    window.focusShop = function (lat, lng) {
+      map.flyTo([lat, lng], 16, { duration: 1 });
+    };
+
+    if (window.__shops.length) {
+      window.setShops(window.__shops);
+    }
+  </script>
+</body>
+</html>
